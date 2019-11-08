@@ -3,11 +3,11 @@
 In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find the reverse complement of a string of characters representing a nucleotide (ATGC).
 Its pretty simple:
 
-``go
+```go
   func reverseComplement(dna string) string {
       return reverse(complement(dna))
   }
-``
+```
 
 In the 4th lecture, Phillip wrote a short function to reverse strings. He was only dealing with ASCII strings, and it's definitely the right approach for the task at hand.
 
