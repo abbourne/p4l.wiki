@@ -1,6 +1,6 @@
 # Golang String Gotchas
 
-_Note:_ You can find the code file with all the examples from this article at [stringgotchas](https://github.com/abbourne/p4l/tree/master/stringgotchas
+_Note:_ You can find the code file with all the examples from this article at [stringgotchas](https://github.com/abbourne/p4l/tree/master/stringgotchas)
 
 ## How Go's `string` Type Works
 
