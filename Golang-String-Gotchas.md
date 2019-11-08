@@ -2,20 +2,27 @@
 
 In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find the reverse complement of a string of characters representing a nucleotide (ATGC).
 Its pretty simple:
-
 ```go
   func reverseComplement(dna string) string {
       return reverse(complement(dna))
   }
 ```
-
-In the 4th lecture, Phillip wrote a short function to reverse strings. He was only dealing with ASCII strings, and it's definitely the right approach for the task at hand.
+Let's start with reversing a string. Phillip's string reverse function looks like this:
+```go
+func reverseP(s string) string {
+	s2 := ""
+	n := len(s)
+	for i := range s {
+		s2 += string(s[n-1-i])
+	}
+	return s2
+}
 
 But if you use the function on strings that contain Unicode characters, you will see some strange results! It has to do with the way Go implements strings.
 
-Phillip's string reverse function looks like this:
 
-    func reverse(text string) string { text2 := "" for i := len(text) - 1; i >= 0; i-- { text2 += string(text[i]) } return text2}
+
+
 
 Let's try this with an ASCII string:
 
