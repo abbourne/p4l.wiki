@@ -104,13 +104,13 @@ Lets try it:
 ```
 This will output:
 ```
-Input string: Hello, 世界 is length: 13
-Reversed: 界世 ,olleH
-Reversed stringutil: 界世 ,olleH
+  Input string: Hello, 世界 is length: 13
+  Reversed: 界世 ,olleH
+  Reversed stringutil: 界世 ,olleH
 ```
 OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
 
-## More on Working with `rune`, UTF8 and ASCII bytes
+## More on Working with `rune`, UTF8, and ASCII bytes
 
 OK. On to the implementation of the `complement` function. We are going to use this as an excuse to examine runes
 in a bit more detail.
@@ -163,7 +163,15 @@ The output is:
    U+2318 '⌘' has type int32 with value  8984
    Complement of A is T
 ```
-First let's go over the format "verbs" we used in `fmt.Println()`
+First let's go over the format "verbs" we used in `fmt.Println()`:
+
+- `%#U`: prints the Go's syntax numeric representation for a Unicode character, followed by it's character literal 
+- `%T`: print the type of the value it's given. How cool is that?!
+- `%v`: prints the value in a default format, based on its type.
+
+- So `s[0]` is actually a just a `uint8` (i.e. a `byte`). When we interpret that as a Unicode character, is an A. (Because the value 65 is an A in ASCII)
+- And `'A'` is an `int32` (i.e. a `rune`) It also has the numeric value of 65, which is an ASCII, Unicode and UTF8 A. 
+- Finally `'⌘'` is a rune represented as Unicode 8984.
  
 
 
