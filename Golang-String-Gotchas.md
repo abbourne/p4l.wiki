@@ -20,7 +20,7 @@ Let's start with reversing a string. Phillip's string reverse function looks lik
 ```
 He was only dealing with ASCII strings, and it's definitely the right approach for the task at hand. But if you use the function on strings that contain Unicode characters, you will see some strange results! It has to do with the way Go implements strings.
 
-Here's another slightly different implementation
+Here's another slightly different implementation (B is for Bill)
 ```go
   func reverseB(s string) string {
       s2 := ""
