@@ -75,14 +75,14 @@ The "世界" characters are each 3 bytes long. This means the UTF8 string "Hello
 When we work with Go strings as slices, we are treating the string as a read-only slice of bytes (so it gets treated as type `[]byte` under the hood), not as a slice of Unicode characters. 
 
 - The reverseB function simply reverses all the bytes in the slice, so it messes up the UTF8 multibyte characters.
-- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF8 characters, not the bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.`i` will never take on the values of 8,9,11,12 even though these are valid indices when extracting bytes fro a string.
+- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF8 characters, not the bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.`i` will never take on the values of 8,9,11,12 even though these are valid indices when extracting bytes from the string.
 
 As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type `rune` to represent a Unicode character, and functions for converting between runes and UTF8 strings. `rune` is just an alias for `int32`, a 4-byte integer. (and `byte` is an alias for `uint8`)
 
 If you really want to know the most efficient, Go idiomatic way to safely reverse a string, look at the implementation of [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil). Here's a version I edited for clarity:
 ```go
    // This version works for runes and is very efficient.
-   // We create an array of runes (which is mutable) and do the reverse in place
+   // We create the input string into an array of runes (which is mutable) and do the reverse in place
    // We index from the front and the back, replace the 2 characters, then move 1 step toward the
    // middle of the array from both ends and repeat.
    // This is the implementation of the stringutil.Reverse example at https://github.com/golang/example
@@ -110,7 +110,7 @@ Reversed stringutil: 界世 ,olleH
 ```
 OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
 
-## Working with `rune`, UTF8 and ASCII bytes
+## More on Working with `rune`, UTF8 and ASCII bytes
 
 OK. On to the implementation of the `complement` function. We are going to use this as an excuse to examine runes
 in a bit more detail.
@@ -122,7 +122,49 @@ To complement a DNA string, we replace each nucleotide with the nucleotide it bi
    C → G
    T → A
 ```
+Phillip's version of complement is straightforward:
 
+```go
+   func complement(dna string) string {
+      dna2 := ""
+      for i := range dna {
+          switch dna[i] {
+              case 'A':
+                  dna2 += "T"
+              case 'T':
+                  dna2 += "A"
+              case 'C':
+                  dna2 += "G"
+              case 'G':
+                  dna2 += "C"
+	  }
+      }
+      return dna2
+   }
+```
+
+In Go character literals are placed in single quotes like `'A'` or '⌘'
+Let's look at the types and values of characters. Here's a fragment of code:
+
+```go
+   s1 := "ATGC"
+   fmt.Printf("%#U has type %T with value  %v\n", s1[0], s1[0], s1[0])
+   fmt.Printf("%#U has type %T with value  %v\n", 'A', 'A', 'A')
+   fmt.Printf("%#U has type %T with value  %v\n", '⌘', '⌘', '⌘')
+       if s1[0] == 'A' {
+           fmt.Println("Complement of A is T")
+    }
+```
+
+The output is:
+```
+   U+0041 'A' has type uint8 with value  65
+   U+0041 'A' has type int32 with value  65
+   U+2318 '⌘' has type int32 with value  8984
+   Complement of A is T
+```
+First let's go over the format "verbs" we used in `fmt.Println()`
+ 
 
 
 __TO DO__
@@ -131,7 +173,10 @@ Go by Example has a great summary of "verbs" used in string formatting. %T will 
 
 ## Learning More
 
-For more details on how Go implements strings read [The Go Blog - Strings, bytes, runes and characters in Go](https://blog.golang.org/strings) by Rob Pike, one of the Go creators. 
+- For more details on how Go implements strings read [The Go Blog - Strings, bytes, runes and characters in Go](https://blog.golang.org/strings) by Rob Pike, one of the Go creators. 
+- To learn all about the package `fmt` formatting verbs see [package fmt documentation](https://golang.org/pkg/fmt/) and [Go by Example - String Formatting](https://gobyexample.com/string-formatting)
+- For detailed background on UTF8 and Unicode see [UTF-8: Bits, Bytes, and Benefits](https://research.swtch.com/utf8) and [The Absolute Minimum Every Software Developer Absolutely, Positively Must Know About Unicode and Character Sets (No Excuses!)](https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/)
+- See [Runes and character encoding](https://yourbasic.org/golang/rune/), [Convert between byte array/slice and string](https://yourbasic.org/golang/convert-string-to-byte-slice/), and [Convert between rune array/slice and string](https://yourbasic.org/golang/convert-string-to-rune-slice/) from [Your Basic Go](https://yourbasic.org/
 
 __JUNK__
 Here's a set of examples of converting between `[]byte` to/from `string` and `[]rune` to/from `string`
