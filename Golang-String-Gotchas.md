@@ -43,6 +43,8 @@ When we work with Go strings as slices, we are treating the string as a read-onl
 
 As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type "rune" to represent a Unicode character, and functions for working between runes and UTF8 strings.
 
+The simplest way to reverse a string is to use [stringutils.Reverse()](https://godoc.org/github.com/golang/example/stringutil) in the Go standard library!
+
 Since strings are really just an immutable array of bytes, it's pretty trivial to convert between strings and a byte slice: 
 
     // See https://yourbasic.org/golang/convert-string-to-byte-slice/
@@ -66,7 +68,7 @@ Since strings are really just an immutable array of bytes, it's pretty trivial t
     
     // Note that these conversions create a new slice, or string, amd so copy the whole underlying data
 
-For more details on how Go implements strings read The Go Blog - Strings, bytes, runes and characters in Go by Rob Pike, one of the Go creators. 
+For more details on how Go implements strings read [The Go Blog - Strings, bytes, runes and characters in Go](https://blog.golang.org/strings) by Rob Pike, one of the Go creators. 
 
 Go by Example has a great summary of "verbs" used in string formatting. %T will print the type of a value!
 
