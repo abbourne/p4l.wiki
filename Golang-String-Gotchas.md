@@ -75,7 +75,7 @@ The "世界" characters are each 3 bytes long. This means the UTF8 string "Hello
 When we work with Go strings as slices, we are treating the string as a read-only slice of bytes (so it gets treated as type `[]byte` under the hood), not as a slice of Unicode characters. 
 
 - The reverseB function simply reverses all the bytes in the slice, so it messes up the UTF8 multibyte characters.
-- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF8 characters, not the bytes. So `range` over "Hello, 世界" will set i to 0,1,2,3,4,5,6,7,10 in succession.
+- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF8 characters, not the bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.
 
 As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type `rune` to represent a Unicode character, and functions for working between runes and UTF8 strings. `rune` is an alias for `int32`, a 4-byte integer. (and `byte` is an alias for `uint8`)
 
