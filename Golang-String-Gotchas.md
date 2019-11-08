@@ -10,7 +10,7 @@ Its pretty simple:
       return reverse(complement(dna))
   }
 ```
-Let's start with reversing a string. Phillip's string reverse function looks like this. The "P" the name indicates Phillip's version:
+Let's start with reversing a string. Phillip's string reverse function looks like this. The "P" in the name indicates its Phillip's version:
 ```go
   func reverseP(s string) string {
 	s2 := ""
