@@ -1,5 +1,7 @@
 # Golang String Gotchas
 
+_Note:_ You can find the code file with all the examples from this article at [stringgotchas](https://github.com/abbourne/p4l/tree/master/stringgotchas
+
 ## How Go's `string` Type Works
 
 In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find the reverse complement of a string of characters representing DNA sequence, which is
