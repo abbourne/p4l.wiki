@@ -174,9 +174,10 @@ First let's go over the format "verbs" we used in `fmt.Println()`:
 - `%T`: print the type of the value it's given. How cool is that?!
 - `%v`: prints the value in a default format, based on its type.
 
-- So `s[0]` is actually a just a `uint8` (i.e. a `byte`). When we interpret that as a Unicode character, is an A. (Because the value 65 is an A in ASCII)
-- `'A'` is an `int32` (i.e. a `rune`) It also has the numeric value of 65, which is an ASCII, Unicode and UTF8 A. 
-- `'⌘'` is a rune represented as Unicode 8984.
+So we can see that:
+- `s[0]` is actually a just a `uint8` (i.e. a `byte`). When we interpret that as a Unicode character, its an A. (Because the value 65 is an A in ASCII as well as Unicode, as well as UTF8)
+- `'A'` is an `int32` (i.e. a `rune`) It also has the numeric value of 65, which is an ASCII, Unicode, and UTF8 A. 
+- `'⌘'` is a rune represented as Unicode 8984. (But its UTF8 encoding will be different)
 - The code `if s1[0] == 'A'` is comparing two different types (a `uint8` and an `int32`). Go allows comparison of different integer types, so this works OK.
 - But trying to assign `uint8` (a `byte`) to an `int32` (a `rune`) causes compile failure with a type error, even though a uint8 will fit in an int32 just fine. So we can't assign a byte extracted from a string directly to a rune.
 
