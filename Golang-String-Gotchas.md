@@ -66,7 +66,7 @@ Yikes! What gives here?
 - Why do the Unicode characters "世界" get all messed up when we reverse the string?
 - Why do `reverseP` and `reverseB` give such different results? `reverseP` seems to have skipped over some characters 
 
-The answer is that Go strings are represented using the UTF8 format. UTF8 is a very compact, efficient string format that is used by over 95% of the world's web pages, and has become the defacto standard for representing strings of text. One of its many great features is that it's backwards compatible with ASCII - all 7-bit ASCII values are represented as they always were, in a single byte.
+The answer is that Go strings are represented using the UTF8 format. [UTF8](https://en.wikipedia.org/wiki/UTF-8) is a very compact, efficient string format that is used by over 95% of the world's web pages, and has become the defacto standard for representing strings of text. One of its many great features is that it's backwards compatible with ASCII - all 7-bit ASCII values are represented as they always were, in a single byte.
 
 But Unicode characters are represented in UTF8 as multibyte characters of either 2 or 3 bytes. So UTF8 actually has a variable-sized character length!
 
