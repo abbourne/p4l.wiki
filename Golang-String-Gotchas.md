@@ -1,6 +1,7 @@
 # Golang String Gotchas
 
-In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find the reverse complement of a string of characters representing a nucleotide (ATGC).
+In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find the reverse complement of a string of characters representing DNA sequence, which is
+a sequence of 4 nucleotides represented by the characters 'A', 'T', 'G', 'C').
 Its pretty simple:
 ```go
   func reverseComplement(dna string) string {
