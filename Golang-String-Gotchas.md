@@ -33,7 +33,7 @@ Here's another slightly different implementation (B is for Bill)
       return s2
   }
 ```
-Let's try this with an ASCII string:
+Let's try these with an ASCII string:
 ```go
     s1 := "ATGC"
     fmt.Println("Input string:", s1, "is length: ", len(s1))
