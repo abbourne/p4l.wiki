@@ -4,15 +4,10 @@ _Note:_ You can find the code file with all the examples from this article at [s
 
 ## How Go's `string` Type Works
 
-In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find the reverse complement of a string of characters representing DNA sequence, which is
+In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find reverse a string of characters representing DNA sequence, which is
 a sequence of 4 nucleotides represented by the characters 'A', 'T', 'G', 'C'.
-Its pretty simple:
-```go
-  func reverseComplement(dna string) string {
-      return reverse(complement(dna))
-  }
-```
-Let's start with reversing a string. Phillip's string reverse function looks like this. The "P" in the name indicates its Phillip's version:
+
+Phillip's string reverse function looks like this. The "P" in the name indicates its Phillip's version:
 ```go
   func reverseP(s string) string {
 	s2 := ""
@@ -23,7 +18,7 @@ Let's start with reversing a string. Phillip's string reverse function looks lik
 	return s2
   }
 ```
-He was only dealing with ASCII strings, and it's definitely the right approach for the task at hand. But if you use the function on strings that contain Unicode characters, you will see some strange results! It has to do with the way Go implements strings.
+He was only dealing with ASCII strings, and it's definitely the right approach for the task at hand. But if you use the function on strings that contain _Unicode_ characters, you will see some strange results! It has to do with the way Go implements strings.
 
 Here's another slightly different implementation (B is for Bill)
 ```go
@@ -70,53 +65,52 @@ Yikes! What gives here?
 - Why do the Unicode characters "世界" get all messed up when we reverse the string?
 - Why do `reverseP` and `reverseB` give such different results? `reverseP` seems to have skipped over some characters 
 
-The answer is that Go strings are represented using the UTF-8 encoding format. [UTF-8](https://en.wikipedia.org/wiki/UTF-8) is a very compact, efficient string format that is used by over 95% of the world's web pages, and has become the defacto standard for representing strings of text. One of its many great features is that it's backwards compatible with ASCII encoding - all 7-bit ASCII values are represented as they always were, in a single byte. Unicode characters are represented in UTF-8 as multibyte characters of either 2 or 3 bytes. So UTF-8 actually has a variable-sized character length! An interesting bit of trivia: The inventors of UTF-8 are Ken Thompson and Rob Pike, who are also two of the inventors of Go (The other father of Go is Robert Griesemer).
+The answer is that Go strings are represented using the UTF-8 encoding format. [UTF-8](https://en.wikipedia.org/wiki/UTF-8) is a very compact, efficient string format that is used by over 95% of the world's web pages, and has become the defacto standard for representing strings of text. One of its many great features is that it's backwards compatible with ASCII encoding - all 7-bit ASCII values are represented as they always were, in a single byte. Unicode characters are represented in UTF-8 ranging from 1 up to 6 bytes. So UTF-8 actually has a variable-sized character length! An interesting bit of trivia: The inventors of UTF-8 are Ken Thompson and Rob Pike, who are also two of the inventors of Go (The other father of Go is Robert Griesemer).
 
 The "世界" characters are each encoded as 3 bytes long in UTF-8. This means the UTF-8 string "Hello, 世界" is actually 13 bytes long, even though it contains 9 characters.
 
-When we work with Go strings as slices, we are treating the string as a read-only slice of bytes (so it mostly gets treated as type `[]byte` under the hood) 
+Go treats a string as a slice of bytes (type `[]byte`) under the hood. ASCII characters map unchanged to single bytes in UTF-8, so as long as you stay within the ASCII character set, things are trivial. But when non-ASCII characters are in play, we must take the fact that they are represented as multiple bytes in UTF-8 into account. So:
 
 - The reverseB function simply reverses all the bytes in the slice, so it messes up the UTF-8 multibyte characters.
-- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF-8 characters, not the bytes. This is the only case where go treats a string as UTF-8 and not a slice of bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.`i` will never take on the values of 8,9,11,12 even though these are valid indices when extracting bytes from the string. More on this in the next section.
+- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF-8 characters, not the bytes. This is the only case where go treats a string as UTF-8 and not a slice of bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.`i` will never take on the values of 8,9,11,12 even though these are valid indices when extracting bytes from the string.
+
+## More on Working with `rune`, Unicode code points, UTF-8, and ASCII bytes
 
 Let's look at a detailed example. The code:
 
 ```go
-	fmt.Printf("%#U has type %T with value  %v\n", s1[0], s1[0], s1[0])
-	fmt.Printf("%#U has type %T with value  %v\n", 'A', 'A', 'A')
-	fmt.Printf("%#U has type %T with value  %v\n", '⌘', '⌘', '⌘')
-	drachma := '𐅻'
-	fmt.Printf("%#U has type %T with value  %v\n", drachma, drachma, drachma)
-	fmt.Println("")
-
-	s3 := "Hi! 𐅻世界⌘ "
+	s3 := "Hi 𐅻世⌘"
 	fmt.Println("Input string:", s3, "is length:", len(s3))
 	fmt.Println("Input string:", s3, "is runelength:", utf8.RuneCountInString(s3))
 	for index, runeValue := range s3 {
-		fmt.Printf("%#U has type %T starts at byte position %d\n", runeValue, runeValue, index)
+		fmt.Printf("rune %#U has type %T starts at byte position %d\n", runeValue, runeValue, index)
+		fmt.Printf("byte %#U has type %T starts at byte position %d\n", s3[index], s3[index], index)
 	}
 ```
 
 results in the following output:
 
 ```
-U+0041 'A' has type uint8 with value  65
-U+0041 'A' has type int32 with value  65
-U+2318 '⌘' has type int32 with value  8984
-U+1017B '𐅻' has type int32 with value  65915
-
-Input string: Hi! 𐅻世界⌘  is length: 18
-Input string: Hi! 𐅻世界⌘  is runelength: 9
-U+0048 'H' has type int32 starts at byte position 0
-U+0069 'i' has type int32 starts at byte position 1
-U+0021 '!' has type int32 starts at byte position 2
-U+0020 ' ' has type int32 starts at byte position 3
-U+1017B '𐅻' has type int32 starts at byte position 4
-U+4E16 '世' has type int32 starts at byte position 8
-U+754C '界' has type int32 starts at byte position 11
-U+2318 '⌘' has type int32 starts at byte position 14
-U+0020 ' ' has type int32 starts at byte position 17
+Input string: Hi 𐅻世⌘ is length: 13
+Input string: Hi 𐅻世⌘ is runelength: 6
+rune U+0048 'H' has type int32 starts at byte position 0
+byte U+0048 'H' has type uint8 starts at byte position 0
+rune U+0069 'i' has type int32 starts at byte position 1
+byte U+0069 'i' has type uint8 starts at byte position 1
+rune U+0020 ' ' has type int32 starts at byte position 2
+byte U+0020 ' ' has type uint8 starts at byte position 2
+rune U+1017B '𐅻' has type int32 starts at byte position 3
+byte U+00F0 'ð' has type uint8 starts at byte position 3
+rune U+4E16 '世' has type int32 starts at byte position 7
+byte U+00E4 'ä' has type uint8 starts at byte position 7
+rune U+2318 '⌘' has type int32 starts at byte position 10
+byte U+00E2 'â' has type uint8 starts at byte position 10
 ```
+First let's go over the format "verbs" we used in `fmt.Println()`:
+
+- `%#U`: prints the Go's syntax numeric representation for a Unicode code point, followed by its character literal 
+- `%T`: print the type of the value it's given. How cool is that?!
+- `%v`: prints the value in a default format, based on its type.
 
 As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type `rune` to represent a Unicode character, and functions for converting between runes and UTF-8 strings. `rune` is just an alias for `int32`, a 4-byte integer. (and `byte` is an alias for `uint8`)
 
@@ -152,37 +146,6 @@ This will output:
 OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
 
 ## More on Working with `rune`, Unicode code points, UTF-8, and ASCII bytes
-
-OK. On to the implementation of the `complement` function. We are going to use this as an excuse to examine runes
-in a bit more detail.
-
-To complement a DNA string, we replace each nucleotide with the nucleotide it binds to in the opposite strand of DNA. So
-```
-   A → T
-   G → C
-   C → G
-   T → A
-```
-Phillip's version of complement is straightforward:
-
-```go
-   func complement(dna string) string {
-      dna2 := ""
-      for i := range dna {
-          switch dna[i] {
-              case 'A':
-                  dna2 += "T"
-              case 'T':
-                  dna2 += "A"
-              case 'C':
-                  dna2 += "G"
-              case 'G':
-                  dna2 += "C"
-	  }
-      }
-      return dna2
-   }
-```
 
 In Go, character literals are placed in single quotes like `'A'` or `'⌘'`
 Let's look at the types and values of characters. Here's a fragment of code:
