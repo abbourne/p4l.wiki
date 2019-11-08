@@ -7,17 +7,17 @@ Its pretty simple:
       return reverse(complement(dna))
   }
 ```
-Let's start with reversing a string. Phillip's string reverse function looks like this:
+Let's start with reversing a string. Phillip's string reverse function looks like this The "P" the name indicates Phillip's version:
 ```go
-func reverseP(s string) string {
+  func reverseP(s string) string {
 	s2 := ""
 	n := len(s)
 	for i := range s {
 		s2 += string(s[n-1-i])
 	}
 	return s2
-}
-
+  }
+```
 But if you use the function on strings that contain Unicode characters, you will see some strange results! It has to do with the way Go implements strings.
 
 
