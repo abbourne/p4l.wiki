@@ -48,21 +48,22 @@ Just as we expect.
 
 On the main Golang page, the Hello World example is written with the string "Hello, 世界". It demonstrates Go's full support for Unicode characters. Let's try reversing this string:
 ```go
-  s2 := "Hello, 世界" //copied from https://golang.org
-  fmt.Println("Input string:", s2, "is length:", len(s2))
-  fmt.Println("ReversedP:", reverseP(s2))
-  fmt.Println("ReversedB:", reverseB(s2))
+    s2 := "Hello, 世界" //copied from https://golang.org
+    fmt.Println("Input string:", s2, "is length:", len(s2))
+    fmt.Println("ReversedP:", reverseP(s2))
+    fmt.Println("ReversedB:", reverseB(s2))
 ```
 This will output:
 ```
-  Input string: Hello, 世界 is length: 13
-  ReversedP: ç¸ä ,l
-  ReversedB: ç¸ä ,olleH
+    Input string: Hello, 世界 is length: 13
+    ReversedP: ç¸ä ,l
+    ReversedB: ç¸ä ,olleH
 ``
 Yikes! What gives here?
 
 - I can only see 9 characters in the string. Why does len(s2) return a length of 13??
 - Why do the Unicode characters "世界" get all messed up when we reverse the string?
+- Why do `reverseP` and `reverseB` give such different results? `reverseP` seems to have skipped over some characters 
 
 The answer is that Go strings are represented using the UTF8 format. UTF8 is a very compact, efficient string format that is used by over 95% of the world's web pages, and has become the defacto standard for representing strings of text. One of its many great features is that it's backwards compatible with ASCII - all 7-bit ASCII values are represented as they always were, in a single byte.
 
