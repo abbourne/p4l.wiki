@@ -110,6 +110,30 @@ Reversed stringutil: 界世 ,olleH
 ```
 OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
 
+## Working with `rune`, UTF8 and ASCII bytes
+
+OK. On to the implementation of the `complement` function. We are going to use this as an excuse to examine runes
+in a bit more detail.
+
+To complement a DNA string, we replace each nucleotide with the nucleotide it binds to in the opposite strand of DNA. So
+```
+   A → T
+   G → C
+   C → G
+   T → A
+```
+
+
+
+__TO DO__
+
+Go by Example has a great summary of "verbs" used in string formatting. %T will print the type of a value!
+
+## Learning More
+
+For more details on how Go implements strings read [The Go Blog - Strings, bytes, runes and characters in Go](https://blog.golang.org/strings) by Rob Pike, one of the Go creators. 
+
+__JUNK__
 Here's a set of examples of converting between `[]byte` to/from `string` and `[]rune` to/from `string`
 ```go
     // See https://yourbasic.org/golang/convert-string-to-byte-slice/
@@ -133,25 +157,4 @@ Here's a set of examples of converting between `[]byte` to/from `string` and `[]
     
     // Note that these conversions create a new slice or string, and so copy the whole underlying data
 ```
-
-For more details on how Go implements strings read [The Go Blog - Strings, bytes, runes and characters in Go](https://blog.golang.org/strings) by Rob Pike, one of the Go creators. 
-
-## Working with `rune`, UTF8 and ASCII bytes
-
-OK. On to the implementation of the `complement` function. We are going to use this as an excuse to examine runes
-in a bit more detail.
-
-To complement a DNA string, we replace each nucleotide with the nucleotide it binds to in the opposite strand of DNA. So
-```
-   A → T
-   G → C
-   C → G
-   T → A
-```
-
-
-
-__TO DO__
-
-Go by Example has a great summary of "verbs" used in string formatting. %T will print the type of a value!
 
