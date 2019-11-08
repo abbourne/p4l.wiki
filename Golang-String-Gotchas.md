@@ -18,20 +18,32 @@ Let's start with reversing a string. Phillip's string reverse function looks lik
 	return s2
   }
 ```
-But if you use the function on strings that contain Unicode characters, you will see some strange results! It has to do with the way Go implements strings.
+He was only dealing with ASCII strings, and it's definitely the right approach for the task at hand. But if you use the function on strings that contain Unicode characters, you will see some strange results! It has to do with the way Go implements strings.
 
-
-
-
-
+Here's another slightly different implementation
+```go
+  func reverseB(s string) string {
+      s2 := ""
+      for i := len(s) - 1; i >= 0; i-- {
+          s2 += string(s[i])
+      }
+      return s2
+  }
+```
 Let's try this with an ASCII string:
-
-    s1 := "ABCDE"fmt.Println("Input string:", s1, "is length:", len(s1))fmt.Println("Reversed:", reverse(s1))
+```go
+    s1 := "ATGC"
+    fmt.Println("Input string:", s1, "is length: ", len(s1))
+    fmt.Println("ReversedP:", reverseP(s1))
+    fmt.Println("ReversedB:", reverseB(s1))
+```
 
 This will output:
-
-    Input string: ABCDE is length: 5Reversed: EDCBA
-
+```
+  Input string: ATGC is length:  4
+  ReversedP: CGTA
+  ReversedB: CGTA
+```
 Just as we expect.
 
 On the main Golang page, the Hello World example is written with the string "Hello, 世界". It demonstrates Go's full support for Unicode characters. Let's try reversing this string:
