@@ -77,7 +77,46 @@ The "世界" characters are each encoded as 3 bytes long in UTF-8. This means th
 When we work with Go strings as slices, we are treating the string as a read-only slice of bytes (so it mostly gets treated as type `[]byte` under the hood) 
 
 - The reverseB function simply reverses all the bytes in the slice, so it messes up the UTF-8 multibyte characters.
-- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF-8 characters, not the bytes.  So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.`i` will never take on the values of 8,9,11,12 even though these are valid indices when extracting bytes from the string. More on this in the next section.
+- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF-8 characters, not the bytes. This is the only case where go treats a string as UTF-8 and not a slice of bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.`i` will never take on the values of 8,9,11,12 even though these are valid indices when extracting bytes from the string. More on this in the next section.
+
+Let's look at a detailed example. The code:
+
+```go
+	fmt.Printf("%#U has type %T with value  %v\n", s1[0], s1[0], s1[0])
+	fmt.Printf("%#U has type %T with value  %v\n", 'A', 'A', 'A')
+	fmt.Printf("%#U has type %T with value  %v\n", '⌘', '⌘', '⌘')
+	drachma := '𐅻'
+	fmt.Printf("%#U has type %T with value  %v\n", drachma, drachma, drachma)
+	fmt.Println("")
+
+	s3 := "Hi! 𐅻世界⌘ "
+	fmt.Println("Input string:", s3, "is length:", len(s3))
+	fmt.Println("Input string:", s3, "is runelength:", utf8.RuneCountInString(s3))
+	for index, runeValue := range s3 {
+		fmt.Printf("%#U has type %T starts at byte position %d\n", runeValue, runeValue, index)
+	}
+```
+
+results in the following output:
+
+```
+U+0041 'A' has type uint8 with value  65
+U+0041 'A' has type int32 with value  65
+U+2318 '⌘' has type int32 with value  8984
+U+1017B '𐅻' has type int32 with value  65915
+
+Input string: Hi! 𐅻世界⌘  is length: 18
+Input string: Hi! 𐅻世界⌘  is runelength: 9
+U+0048 'H' has type int32 starts at byte position 0
+U+0069 'i' has type int32 starts at byte position 1
+U+0021 '!' has type int32 starts at byte position 2
+U+0020 ' ' has type int32 starts at byte position 3
+U+1017B '𐅻' has type int32 starts at byte position 4
+U+4E16 '世' has type int32 starts at byte position 8
+U+754C '界' has type int32 starts at byte position 11
+U+2318 '⌘' has type int32 starts at byte position 14
+U+0020 ' ' has type int32 starts at byte position 17
+```
 
 As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type `rune` to represent a Unicode character, and functions for converting between runes and UTF-8 strings. `rune` is just an alias for `int32`, a 4-byte integer. (and `byte` is an alias for `uint8`)
 
