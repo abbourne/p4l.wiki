@@ -143,7 +143,7 @@ Phillip's version of complement is straightforward:
    }
 ```
 
-In Go, character literals are placed in single quotes like `'A'` or '⌘'
+In Go, character literals are placed in single quotes like `'A'` or `'⌘'`
 Let's look at the types and values of characters. Here's a fragment of code:
 
 ```go
