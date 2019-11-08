@@ -110,13 +110,10 @@ Reversed stringutil: 界世 ,olleH
 ```
 OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
 
-OK. On to the implementation of the `complement` function.
-
-
-Since strings are really just an immutable array of bytes, it's pretty trivial to convert between strings and a byte slice: 
-
+Here's a set of examples of converting between `[]byte` to/from `string` and `[]rune` to/from `string`
+```go
     // See https://yourbasic.org/golang/convert-string-to-byte-slice/
-    // Convert a string to a slice of bytes (byte is a type alias for int8)
+    // Convert a string to a slice of bytes (byte is a type alias for uint8)
     b := []byte("ABC€")
     fmt.Println(b) // [65 66 67 226 130 172]
     
@@ -134,9 +131,15 @@ Since strings are really just an immutable array of bytes, it's pretty trivial t
     s := string([]rune{'\u0041', '\u0042', '\u0043', '\u20AC', -1})
     fmt.Println(s) // ABC€�
     
-    // Note that these conversions create a new slice, or string, amd so copy the whole underlying data
+    // Note that these conversions create a new slice or string, and so copy the whole underlying data
+```
 
 For more details on how Go implements strings read [The Go Blog - Strings, bytes, runes and characters in Go](https://blog.golang.org/strings) by Rob Pike, one of the Go creators. 
+
+OK. On to the implementation of the `complement` function. We are going to use this as an excuse to examine runes
+in a bit more detail.
+
+__TO DO__
 
 Go by Example has a great summary of "verbs" used in string formatting. %T will print the type of a value!
 
