@@ -142,6 +142,7 @@ OK. On to the implementation of the `complement` function. We are going to use t
 in a bit more detail.
 
 To complement a DNA string, we replace each nucleotide with the nucleotide it binds to in the opposite strand of DNA. So
+
    A → T
    G → C
    C → G
