@@ -187,30 +187,7 @@ __TO DO__
 - For more details on how Go implements strings read [The Go Blog - Strings, bytes, runes and characters in Go](https://blog.golang.org/strings) by Rob Pike, one of the Go creators. 
 - To learn all about the package `fmt` formatting verbs see [package fmt documentation](https://golang.org/pkg/fmt/) and [Go by Example - String Formatting](https://gobyexample.com/string-formatting)
 - For detailed background on UTF8 and Unicode see [UTF-8: Bits, Bytes, and Benefits](https://research.swtch.com/utf8) and [The Absolute Minimum Every Software Developer Absolutely, Positively Must Know About Unicode and Character Sets (No Excuses!)](https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/)
-- See [Runes and character encoding](https://yourbasic.org/golang/rune/), [Convert between byte array/slice and string](https://yourbasic.org/golang/convert-string-to-byte-slice/), and [Convert between rune array/slice and string](https://yourbasic.org/golang/convert-string-to-rune-slice/) from [Your Basic Go](https://yourbasic.org/
-
-__JUNK__
-Here's a set of examples of converting between `[]byte` to/from `string` and `[]rune` to/from `string`
-```go
-    // See https://yourbasic.org/golang/convert-string-to-byte-slice/
-    // Convert a string to a slice of bytes (byte is a type alias for uint8)
-    b := []byte("ABC€")
-    fmt.Println(b) // [65 66 67 226 130 172] Note how '€' is a 3 byte sequence 226 130 172
-    
-    // Convert a slice of bytes to a string
-    s := string([]byte{65, 66, 67, 226, 130, 172})
-    fmt.Println(s) // ABC€
-    
-    // See: https://yourbasic.org/golang/convert-string-to-rune-slice/
-    // Convert a string to a slice of runes (rune is a type alias for int32)
-    r := []rune("ABC€")
-    fmt.Println(r)        // [65 66 67 8364] Note how '€' is 8364 as a rune
-    fmt.Printf("%U\n", r) // [U+0041 U+0042 U+0043 U+20AC]
-    
-    // Convert a slice of runes to a string
-    s := string([]rune{'\u0041', '\u0042', '\u0043', '\u20AC', -1})
-    fmt.Println(s) // ABC€�
-    
-    // Note that these conversions create a new slice or string, and so copy the whole underlying data
-```
+- See [Runes and character encoding](https://yourbasic.org/golang/rune/), [Convert between byte array/slice and string](https://yourbasic.org/golang/convert-string-to-byte-slice/), and [Convert between rune array/slice and string](https://yourbasic.org/golang/convert-string-to-rune-slice/) from [Your Basic Go](https://yourbasic.org/)
+- Check out the [Go strings package](https://golang.org/pkg/strings/) for lots of utilities for working with strings.
+And the [Go Unicode package](https://golang.org/pkg/unicode/) has utilities to simplify working with runes.
 
