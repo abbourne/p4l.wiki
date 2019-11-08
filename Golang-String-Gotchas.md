@@ -61,7 +61,7 @@ This will output:
 ```
 Yikes! What gives here?
 
-- I can only see 9 characters in the string. Why does len(s2) return a length of 13??
+- I can only see 9 characters in the string. Why does `len(s2)` return a length of 13??
 - Why do the Unicode characters "世界" get all messed up when we reverse the string?
 - Why do `reverseP` and `reverseB` give such different results? `reverseP` seems to have skipped over some characters 
 
@@ -69,13 +69,50 @@ The answer is that Go strings are represented using the UTF8 format. UTF8 is a 
 
 But Unicode characters are represented in UTF8 as multibyte characters of either 2 or 3 bytes. So UTF8 actually has a variable-sized character length!
 
-The "世界" characters are each 3 bytes long. This means the UTF8 string "Hello, 世界" is actually 13 bytes long!
+The "世界" characters are each 3 bytes long. This means the UTF8 string "Hello, 世界" is actually 13 bytes long, even though it contains 9 characters.
 
-When we work with Go strings as slices, we are treating the string as a read-only slice of bytes, not as a slice of Unicode characters. The string reverse function simply reverses all the bytes in the slice, so it messes up the UTF8 multibyte characters.
+When we work with Go strings as slices, we are treating the string as a read-only slice of bytes (so it gets treated as type `[]byte` under the hood), not as a slice of Unicode characters. 
 
-As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type "rune" to represent a Unicode character, and functions for working between runes and UTF8 strings.
+- The reverseB function simply reverses all the bytes in the slice, so it messes up the UTF8 multibyte characters.
+- The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF8 characters, not the bytes. So `range` over "Hello, 世界" will set i to 0,1,2,3,4,5,6,7,10 in succession.
 
-The simplest way to reverse a string is to use [stringutils.Reverse()](https://godoc.org/github.com/golang/example/stringutil) in the Go standard library!
+As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type `rune` to represent a Unicode character, and functions for working between runes and UTF8 strings. `rune` is an alias for `int32`, a 4-byte integer. (and `byte` is an alias for `uint8`)
+
+The simplest way to reverse a string safely is to use [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil) in the Go standard library!
+
+But if you really want to know the most efficient, Go idiomatic way to safely reverse a string, look at the implementation of [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil). Here's a version I edited for clarity:
+```go
+   // This version works for runes and is very efficient.
+   // We create an array (which is mutable) and do the reverse in place
+   // We index from the front and the back, replace the 2 characters, then move 1 step toward the
+   // middle of the array from both ends
+   // This is the implementation of the stringutil.Reverse example at https://github.com/golang/example
+   // Its the Go idiomatic way to reverse a string
+   func reverse(s string) string {
+       r := []rune(s)
+       for front, back := 0, len(r)-1; front < len(r)/2; front, back = front+1, back-1 {
+	    r[front], r[back] = r[back], r[front]
+       }
+       return string(r)
+   }
+```
+Lets try it:
+```go
+   s2 := "Hello, 世界" //copied from https://golang.org
+   fmt.Println("Input string:", s2, "is length:", len(s2))
+   fmt.Println("Reversed:", reverse(s2))
+   fmt.Println("Reversed stringutil:", stringutil.Reverse(s2))
+```
+This will output:
+```
+Input string: Hello, 世界 is length: 13
+Reversed: 界世 ,olleH
+Reversed stringutil: 界世 ,olleH
+```
+OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
+
+OK. On to the implementation of the `complement` function.
+
 
 Since strings are really just an immutable array of bytes, it's pretty trivial to convert between strings and a byte slice: 
 
