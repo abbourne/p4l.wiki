@@ -77,24 +77,22 @@ When we work with Go strings as slices, we are treating the string as a read-onl
 - The reverseB function simply reverses all the bytes in the slice, so it messes up the UTF8 multibyte characters.
 - The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF8 characters, not the bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.
 
-As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type `rune` to represent a Unicode character, and functions for working between runes and UTF8 strings. `rune` is an alias for `int32`, a 4-byte integer. (and `byte` is an alias for `uint8`)
+As long as your strings only contain ASCII, you can treat Go strings as a read-only slice of bytes and everything will be fine. But if they have Unicode characters, you need to be a little more careful. Go has the data type `rune` to represent a Unicode character, and functions for converting between runes and UTF8 strings. `rune` is just an alias for `int32`, a 4-byte integer. (and `byte` is an alias for `uint8`)
 
-The simplest way to reverse a string safely is to use [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil) in the Go standard library!
-
-But if you really want to know the most efficient, Go idiomatic way to safely reverse a string, look at the implementation of [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil). Here's a version I edited for clarity:
+If you really want to know the most efficient, Go idiomatic way to safely reverse a string, look at the implementation of [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil). Here's a version I edited for clarity:
 ```go
    // This version works for runes and is very efficient.
-   // We create an array (which is mutable) and do the reverse in place
+   // We create an array of runes (which is mutable) and do the reverse in place
    // We index from the front and the back, replace the 2 characters, then move 1 step toward the
    // middle of the array from both ends
    // This is the implementation of the stringutil.Reverse example at https://github.com/golang/example
    // Its the Go idiomatic way to reverse a string
    func reverse(s string) string {
-       r := []rune(s)
+       r := []rune(s) //convert from a string to an array of runes. Go will "unpack" the UTF8 into runes 
        for front, back := 0, len(r)-1; front < len(r)/2; front, back = front+1, back-1 {
 	    r[front], r[back] = r[back], r[front]
        }
-       return string(r)
+       return string(r) // And convert from a []rune array back to a UTF8 string.
    }
 ```
 Lets try it:
