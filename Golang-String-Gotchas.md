@@ -58,7 +58,7 @@ This will output:
     Input string: Hello, 世界 is length: 13
     ReversedP: ç¸ä ,l
     ReversedB: ç¸ä ,olleH
-``
+```
 Yikes! What gives here?
 
 - I can only see 9 characters in the string. Why does len(s2) return a length of 13??
