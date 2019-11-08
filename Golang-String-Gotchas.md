@@ -47,14 +47,18 @@ This will output:
 Just as we expect.
 
 On the main Golang page, the Hello World example is written with the string "Hello, 世界". It demonstrates Go's full support for Unicode characters. Let's try reversing this string:
-
-    s2 := "Hello, 世界" //copied from https://golang.org
-    fmt.Println("Input string:", s1, "is length:", len(s1))fmt.Println("Reversed:", reverse(s1))
-
+```go
+  s2 := "Hello, 世界" //copied from https://golang.org
+  fmt.Println("Input string:", s2, "is length:", len(s2))
+  fmt.Println("ReversedP:", reverseP(s2))
+  fmt.Println("ReversedB:", reverseB(s2))
+```
 This will output:
-
-    Input string: Hello, 世界 is length: 13Reversed: ç¸ä ,olleH
-
+```
+  Input string: Hello, 世界 is length: 13
+  ReversedP: ç¸ä ,l
+  ReversedB: ç¸ä ,olleH
+``
 Yikes! What gives here?
 
 - I can only see 9 characters in the string. Why does len(s2) return a length of 13??
