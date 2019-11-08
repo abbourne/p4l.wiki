@@ -191,4 +191,5 @@ __TO DO__
 - See [Runes and character encoding](https://yourbasic.org/golang/rune/), [Convert between byte array/slice and string](https://yourbasic.org/golang/convert-string-to-byte-slice/), and [Convert between rune array/slice and string](https://yourbasic.org/golang/convert-string-to-rune-slice/) from [Your Basic Go](https://yourbasic.org/)
 - Check out the [Go strings package](https://golang.org/pkg/strings/) for lots of utilities for working with strings.
 And the [Go Unicode package](https://golang.org/pkg/unicode/) has utilities to simplify working with runes.
+- Find and copy your favourite Unicode characters at [Unicode Character Table](https://unicode-table.com/en/)
 
