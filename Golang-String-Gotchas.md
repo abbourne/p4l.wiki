@@ -116,49 +116,13 @@ First let's go over the format "verbs" we used in `fmt.Println()`:
 
 Now let's look at the output in detail:
 
-- The `s3` is 13 bytes long, because a number of the characters in it have multibyte character encodings in UTF-8
+- The string `s3` is 13 bytes long, because a number of the characters in it have multibyte character encodings in UTF-8
 - The function `utf8.RuneCountInString(s3)` gives an accurate count of the number of characters, which is 6
-- The `for ... range` loop on a string is the only place where Go treats strings as not a []byte slice
+- The `for ... range` loop on a string is the only place where Go treats strings as not a []byte slice. A range over a string will return two values: 
+   - The first is an `int` which ranges over the starting position of each character in the string. In this case that's 0,1,2,3,7,10
+   - The second returns the actual character extracted from the UTF-8 encoded string. The character is returned as a `rune`, which is just an alias for `int32`
 
-
-
-
-
-## Wrapping Up
-
-If you really want to know the most efficient, Go idiomatic way to safely reverse a string, look at the implementation of [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil). Here's a version I edited for clarity:
-```go
-   // This version works for runes and is very efficient.
-   // We create the input string into an array of runes (which is mutable) and do the reverse in place
-   // We index from the front and the back, replace the 2 characters, then move 1 step toward the
-   // middle of the array from both ends and repeat.
-   // This is the implementation of the stringutil.Reverse example at https://github.com/golang/example
-   // Its the Go idiomatic way to reverse a string
-   func reverse(s string) string {
-       r := []rune(s) //convert from a string to an array of runes. Go will "unpack" the UTF8 into runes 
-       for front, back := 0, len(r)-1; front < len(r)/2; front, back = front+1, back-1 {
-	    r[front], r[back] = r[back], r[front]
-       }
-       return string(r) // And convert from a []rune array back to a UTF8 string.
-   }
-```
-Lets try it:
-```go
-   s2 := "Hello, 世界" //copied from https://golang.org
-   fmt.Println("Input string:", s2, "is length:", len(s2))
-   fmt.Println("Reversed:", reverse(s2))
-   fmt.Println("Reversed stringutil:", stringutil.Reverse(s2))
-```
-This will output:
-```
-  Input string: Hello, 世界 is length: 13
-  Reversed: 界世 ,olleH
-  Reversed stringutil: 界世 ,olleH
-```
-OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
-
-In Go, character literals are placed in single quotes like `'A'` or `'⌘'`
-Let's look at the types and values of characters. Here's a fragment of code:
+- In Go, character literals are placed in single quotes like `'A'` or `'⌘'`. This is a literal for a single rune
 
 ```go
    s1 := "ATGC"
@@ -195,6 +159,54 @@ So we can see that:
 - _Unicode_ is a standard that identifies every character by a numeric, hexadecimal _code point_. This code point is abstract. It's an agreed standard to uniquely identify any specific character. So 'A' is code point U+0041, '⌘' is code point U+2318, '𐅻' (the Greek drachma sign) is code point U+1017B and so on. Unicode is just a huge, internationally agreed, _character set_.
 - Go uses the term _rune_ to refer to a Unicode code point. The type `rune` is a type alias for `int32`. So Go stores a Unicode character's code point value in a rune to represent it. This is Go's notion of a character.
 - Character sets, like Unicode, are then mapped to specific _character encodings_. 
+
+
+
+## Wrapping Up
+
+Here's a very simple way to reverse any UTF-8 string:
+```go
+   func reverseRuneB(s string) string {
+       s2 := ""
+       for _, char := range s {
+           s2 = string(char) + s2
+       }
+       return s2
+   }
+```
+
+If you really want to know the most efficient, Go idiomatic way to safely reverse a string, look at the implementation of [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil). Here's a version I edited for clarity:
+```go
+   // This version works for runes and is very efficient.
+   // We create the input string into an array of runes (which is mutable) and do the reverse in place
+   // We index from the front and the back, replace the 2 characters, then move 1 step toward the
+   // middle of the array from both ends and repeat.
+   // This is the implementation of the stringutil.Reverse example at https://github.com/golang/example
+   // Its the Go idiomatic way to reverse a string
+   func reverse(s string) string {
+       r := []rune(s) //convert from a string to an array of runes. Go will "unpack" the UTF8 into runes 
+       for front, back := 0, len(r)-1; front < len(r)/2; front, back = front+1, back-1 {
+	    r[front], r[back] = r[back], r[front]
+       }
+       return string(r) // And convert from a []rune array back to a UTF8 string.
+   }
+```
+Lets try it:
+```go
+   s2 := "Hello, 世界" //copied from https://golang.org
+   fmt.Println("Input string:", s2, "is length:", len(s2))
+   fmt.Println("Reversed:", reverse(s2))
+   fmt.Println("ReversedRuneB:", reverse(s2))
+   fmt.Println("Reversed stringutil:", stringutil.Reverse(s2))
+```
+This will output:
+```
+  Input string: Hello, 世界 is length: 13
+  Reversed: 界世 ,olleH
+  ReversedRuneB: 界世 ,olleH
+  Reversed stringutil: 界世 ,olleH
+```
+OK sorted! We can reverse any string! I'd encourage you to take the time to walk through in detail how `reverseP`, `reverseB` and `reverse` work and why they give the results that they do.
 
 ## Learning More
 
