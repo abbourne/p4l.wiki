@@ -65,11 +65,11 @@ Yikes! What gives here?
 - Why do the Unicode characters "世界" get all messed up when we reverse the string?
 - Why do `reverseP` and `reverseB` give such different results? `reverseP` seems to have skipped over some characters 
 
-The answer is that Go strings are represented using the UTF-8 encoding format. [UTF-8](https://en.wikipedia.org/wiki/UTF-8) is a very compact, efficient string format that is used by over 95% of the world's web pages, and has become the defacto standard for representing strings of text. One of its many great features is that it's backwards compatible with ASCII encoding - all 7-bit ASCII values are represented as they always were, in a single byte. Unicode characters are represented in UTF-8 ranging from 1 up to 6 bytes. So UTF-8 actually has a variable-sized character length! An interesting bit of trivia: The inventors of UTF-8 are Ken Thompson and Rob Pike, who are also two of the inventors of Go (The other father of Go is Robert Griesemer).
+The answer is that Go strings are represented using the UTF-8 encoding format. [UTF-8](https://en.wikipedia.org/wiki/UTF-8) is a very compact, efficient string format that is used by over 95% of the world's web pages, and has become the defacto standard for representing strings of text. One of its many great features is that it's backwards compatible with ASCII encoding - all 7-bit ASCII values are represented as they always were, in a single byte. Unicode characters are represented in UTF-8 as variable-sized, ranging in length from 1 up to 6 bytes. An interesting bit of trivia: The inventors of UTF-8 are Ken Thompson and Rob Pike, who are also two of the inventors of Go (The other father of Go is Robert Griesemer).
 
 The "世界" characters are each encoded as 3 bytes long in UTF-8. This means the UTF-8 string "Hello, 世界" is actually 13 bytes long, even though it contains 9 characters.
 
-Go treats a string as a slice of bytes (type `[]byte`) under the hood. ASCII characters map unchanged to single bytes in UTF-8, so long as your strings only use the ASCII character set, you can treat Go strings as a read-only slice of bytes and everything will be fine. But when non-ASCII characters are in play, we must take the fact that they are represented as multiple bytes in UTF-8 into account. 
+But Go treats a string as a slice of bytes (type `[]byte`) under the hood. ASCII characters map unchanged to single bytes in UTF-8, so long as your strings only use the ASCII character set, you can treat Go strings as a read-only slice of bytes and everything will be fine. But when non-ASCII characters are in play, we must take into account the fact that they are represented as multiple bytes in UTF-8. 
 
 So:
 
