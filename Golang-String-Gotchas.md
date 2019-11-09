@@ -2,7 +2,7 @@
 
 _Note:_ You can find the code file with all the examples from this article at [stringgotchas](https://github.com/abbourne/p4l/tree/master/stringgotchas)
 
-## How Go's `string` Type Works
+## Go's `string` - More Than Meets the Eye 
 
 In Phillip Compeau's [Finding Replication Origins in Bacterial Genomes](https://www.youtube.com/watch?v=XWy7_bZ1apw) lecture, we needed a function to find reverse a string of characters representing DNA sequence, which is
 a sequence of 4 nucleotides represented by the characters 'A', 'T', 'G', 'C'.
