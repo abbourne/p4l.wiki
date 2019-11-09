@@ -1,5 +1,7 @@
 # Programming for Lovers and Golang Notes
 
+*WARNING!* _Spoiler Alert!_ My repository and the student's repositories linked below will contain solutions to course problems. You will get _much_ more value from the exercises if you struggle with them and try to solve them yourself first!
+
 This repository and wiki contain my personal code and notes related to [Phillip Compeau's](http://compeau.cbd.cmu.edu/) online course [Programming for Lovers](http://compeau.cbd.cmu.edu/programming-for-lovers/). Here's what Phillip says about the course:
 > The central theme of Programming for Lovers is that I teach programming as rigorously as I would in an offline course at
 > Carnegie Mellon by focusing on fun applications of programming, in a language-neutral way.  The course currently uses Go
@@ -20,9 +22,6 @@ Phillip is also creating articles of many of the lectures on Medium:
 - [Chapter 2: Forecasting a Presidential Election with Monte Carlo Simulation](https://medium.com/programming-for-lovers/chapter-2-forecasting-a-presidential-election-with-monte-carlo-simulation-53e79ad8c430)
 
 ### Student's Repositories
-
-*WARNING!* Just like my repsitory, these student's repositories are likely to contain solutions to course problems.
-You get _much_ more value from the exercises if you struggle with them and try to solve them yourself first!
 
 - [jsedano/programming-for-lovers](https://github.com/jsedano/programming-for-lovers)
 - [plesiosaur/golang](https://github.com/plesiosaur/golang/wiki)
