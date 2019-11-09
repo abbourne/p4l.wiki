@@ -52,6 +52,6 @@ Phillip is also creating articles of many of the lectures on Medium:
 
 ## On This Wiki
 
-[Golang String Gotchas](https://github.com/abbourne/p4l/wiki/Golang-String-Gotchas) discusses how Golang strings are UTF-8 encoded, and how tho can lead to unexpected results. It includes an introduction to UTF-8, Unicode, Go's `string` and `rune` types, and how to work with them.
+* [Golang String Gotchas](https://github.com/abbourne/p4l/wiki/Golang-String-Gotchas) discusses how Golang strings are UTF-8 encoded, and how tho can lead to unexpected results. It includes an introduction to UTF-8, Unicode, Go's `string` and `rune` types, and how to work with them.
 
 
