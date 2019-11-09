@@ -78,8 +78,38 @@ So:
 
 ## More on Working with `rune`, Unicode code points, UTF-8, and ASCII bytes
 
-Let's look at a detailed example. The code:
+Here's what you need to know to understand how things work:
 
+- __character set__: a list of characters, along with some unique way to identify them.
+- __character encoding__: a way of encoding a string of characters in a specific array of bits. There are many, many character encodings, and a specific character set may have many associated character encodings.
+- __ASCII__: a character set and character encoding, where characters are represented using 7-bits of an 8-bit byte
+- __Unicode__: a huge, international standard character set. Each character in the character set is denoted by a "code point", is written as U+nnnnnnnn, where nnnnnnnn is a hexadecimal number.
+- __UTF-8__: a character encoding for Unicode, which is backwards compatible with ASCII, and which uses a variable-length encoding of 1 to 6 bytes to encode each character.
+- __rune__: Go calls a single character a `rune`. The type `rune` is just an alias for `int32`. In Go, character literals are placed in single quotes like `'A'` or `'⌘'`. No matter what the character, a single character is represented and an `int32` in Go. The value of a rune character is the same as it's Unicode code point.
+- __string__: a Go `string` is always encoded as UTF-8. So Go strings do *not* contain runes! Each character in a Go string will vary in length from 1 to 6 bytes. 
+- Go `strings` are represented as a slice of bytes `[]byte`. `byte` is just a type alias for `uint8`.
+
+To make things fairly easy on the programmer, Go does a number of things:
+
+Typecasting between `string`, `rune` and `[]rune` and will perform the UTF-8 encoding/decoding:
+```go
+   s4 := (string('⌘') + string('A') + string('𐅻')) // encodes rune characters into UTF-8 strings
+   fmt.Println(s4)
+   s4runes := []rune(s4)     // decodes UTF-8 string into a slice of runes
+   s4UTF8 := string(s4runes) // encodes a slice of runes back into a UTF-8 string
+   fmt.Println(s4runes)
+   fmt.Println(s4UTF8)
+```
+prints:
+```
+⌘A𐅻
+[8984 65 65915]
+⌘A𐅻
+```
+The `for ... range` loop on a string is treats strings as UTF-8 encodedm *not* a []byte slice. A range over a string will return two values: 
+   - The first is an `int` which ranges over the starting position of each character in the string.
+   - The second returns the actual rune character extracted from the UTF-8 encoded string.
+The code:
 ```go
 	s3 := "Hi 𐅻世⌘"
 	fmt.Println("Input string:", s3, "is length:", len(s3))
@@ -108,9 +138,9 @@ byte U+00E4 'ä' has type uint8 starts at byte position 7
 rune U+2318 '⌘' has type int32 starts at byte position 10
 byte U+00E2 'â' has type uint8 starts at byte position 10
 ```
-First let's go over the format "verbs" we used in `fmt.Println()`:
+First, let's go over the format "verbs" we used in `fmt.Println()`:
 
-- `%#U`: prints the Go's syntax numeric representation for a Unicode code point, followed by its character literal 
+- `%#U`: prints the representation for a Unicode code point, followed by its character literal 
 - `%T`: print the type of the value it's given. How cool is that?!
 - `%v`: prints the value in a default format, based on its type.
 
@@ -118,49 +148,14 @@ Now let's look at the output in detail:
 
 - The string `s3` is 13 bytes long, because a number of the characters in it have multibyte character encodings in UTF-8
 - The function `utf8.RuneCountInString(s3)` gives an accurate count of the number of characters, which is 6
-- The `for ... range` loop on a string is the only place where Go treats strings as not a []byte slice. A range over a string will return two values: 
-   - The first is an `int` which ranges over the starting position of each character in the string. In this case that's 0,1,2,3,7,10
-   - The second returns the actual character extracted from the UTF-8 encoded string. The character is returned as a `rune`, which is just an alias for `int32`
+- The `for ... range` loop on a string treats strings as UTF-8, not a []byte slice. So:
+   - The first variable is an `int` which ranges over the starting position of each character in the string. In this case that's 0,1,2,3,7,10
+   - The second is a `rune` returns the actual character extracted from the UTF-8 encoded string. 
 
-- In Go, character literals are placed in single quotes like `'A'` or `'⌘'`. This is a literal for a single rune
+Since the example prints both the byte found at the first position of each character found, as well as the rune character, it's easy to see how simply treating a Go string as a sequence of bytes can cause problems. Note how:
 
-```go
-   s1 := "ATGC"
-   fmt.Printf("%#U has type %T with value  %v\n", s1[0], s1[0], s1[0])
-   fmt.Printf("%#U has type %T with value  %v\n", 'A', 'A', 'A')
-   fmt.Printf("%#U has type %T with value  %v\n", '⌘', '⌘', '⌘')
-       if s1[0] == 'A' {
-           fmt.Println("Complement of A is T")
-    }
-    /*
-        var test1 uint8 = 65
-        var test2 int32 = 8984
-        test2 = test1  // This gives a type error, even though a uint8 will fit in an int32
-    */
-```
-
-The output is:
-```
-   U+0041 'A' has type uint8 with value  65
-   U+0041 'A' has type int32 with value  65
-   U+2318 '⌘' has type int32 with value  8984
-   Complement of A is T
-```
-
-So we can see that:
-- `s[0]` is actually a just a `uint8` (i.e. a `byte`). When we interpret that as a UTF-8 character, its an A. (Because the value 65 is an A in ASCII as well UTF-8)
-- `'A'` is an `int32` (i.e. a `rune`) It also has the numeric value of 65.
-- `'⌘'` is a rune represented as 8984. (But its UTF-8 encoding will be different)
-- The code `if s1[0] == 'A'` is comparing two different types (a `uint8` and an `int32`). Go allows comparison of different integer types, so this works OK.
-- But trying to assign `uint8` (a `byte`) to an `int32` (a `rune`) causes compile failure with a type error, even though a uint8 will fit in an int32 just fine. So we can't assign a byte extracted from a string directly to a rune.
-
-`uint8`, `byte`, `int32`, `rune`, ASCII, UTF-8, Unicode code-points.. my this is sounding complicated. But it's not really.
-
-- _Unicode_ is a standard that identifies every character by a numeric, hexadecimal _code point_. This code point is abstract. It's an agreed standard to uniquely identify any specific character. So 'A' is code point U+0041, '⌘' is code point U+2318, '𐅻' (the Greek drachma sign) is code point U+1017B and so on. Unicode is just a huge, internationally agreed, _character set_.
-- Go uses the term _rune_ to refer to a Unicode code point. The type `rune` is a type alias for `int32`. So Go stores a Unicode character's code point value in a rune to represent it. This is Go's notion of a character.
-- Character sets, like Unicode, are then mapped to specific _character encodings_. 
-
-
+- ASCII characters are 1 byte long, and the byte version and rune version are equivalent.
+- The '𐅻' (the Greek drachma character, BTW) is 4 bytes long, While the '世' Chinese character is 3 bytes. The '⌘' (Swedish point-of-interest character) is also 3 bytes
 
 ## Wrapping Up
 
@@ -215,6 +210,6 @@ OK sorted! We can reverse any string! I'd encourage you to take the time to walk
 - For detailed background on Unicode and UTF-8 and  see [UTF-8: Bits, Bytes, and Benefits](https://research.swtch.com/utf8) and [The Absolute Minimum Every Software Developer Absolutely, Positively Must Know About Unicode and Character Sets (No Excuses!)](https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/)
 - See [Runes and character encoding](https://yourbasic.org/golang/rune/), [Convert between byte array/slice and string](https://yourbasic.org/golang/convert-string-to-byte-slice/), and [Convert between rune array/slice and string](https://yourbasic.org/golang/convert-string-to-rune-slice/) from [Your Basic Go](https://yourbasic.org/)
 - Check out the [Go strings package](https://golang.org/pkg/strings/) for lots of utilities for working with strings.
-And the [Go Unicode package](https://golang.org/pkg/unicode/) has utilities to simplify working with runes.
+And the [Go Unicode package](https://golang.org/pkg/unicode/) has utilities to simplify working with runes. And the [Go utf8 package](https://golang.org/pkg/unicode/utf8/) has utilities to help work with encoding and decoding of UTF-8 strings.
 - Find and copy your favourite Unicode characters at [Unicode Character Table](https://unicode-table.com/en/)
 
