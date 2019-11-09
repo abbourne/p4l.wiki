@@ -81,7 +81,7 @@ So:
 Here's what you need to know to understand how things work:
 
 - __character set__: a set of characters, along with some unique way to identify them.
-- __character encoding__: a way of encoding a string of characters in a specific array of bits. There are many, many character encodings, and a specific character set may have many associated character encodings.
+- __character encoding__: a way of encoding (representing) a string of characters into an array of bits. There are many, many character encodings, and a specific character set may have many associated character encodings.
 - __ASCII__: a character set and character encoding, where characters are represented using 7-bits of an 8-bit byte.
 - __Unicode__: a huge, international standard character set. Each character in the character set is denoted by a "code point", is written as U+nnnnnnnn, where nnnnnnnn is a hexadecimal number.
 - __UTF-8__: a character encoding for Unicode, which is backwards compatible with ASCII, and which uses a variable-length encoding of 1 to 6 bytes to encode each character. (Other Unicode encodings include UTF-16, UTF-32, and UCS-2. But UTF-8 is bt far the mist common).
