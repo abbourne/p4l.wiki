@@ -142,7 +142,7 @@ byte U+00E2 'â' has type uint8 starts at byte position 10
 First, let's go over the format "verbs" we used in `fmt.Println()`:
 
 - `%#U`: prints the representation for a Unicode code point, followed by its character literal 
-- `%T`: print the type of the value it's given. How cool is that?!
+- `%T`: prints the type of the value it's given. How cool is that?!
 - `%v`: prints the value in a default format, based on its type.
 
 Now let's look at the output in detail:
