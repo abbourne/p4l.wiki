@@ -69,7 +69,7 @@ The answer is that Go strings are represented using the UTF-8 encoding format. 
 
 The "世界" characters are each encoded as 3 bytes long in UTF-8. This means the UTF-8 string "Hello, 世界" is actually 13 bytes long, even though it contains 9 characters.
 
-But Go treats a string as a slice of bytes (type `[]byte`) under the hood. ASCII characters map unchanged to single bytes in UTF-8. As your strings only use the ASCII character set, you can treat Go strings as a read-only slice of bytes and everything will be fine. But when non-ASCII characters are in play, we must take into account the fact that they are represented as multiple bytes in UTF-8. 
+But Go treats a string as a slice of bytes (type `[]byte`) under the hood. ASCII characters map unchanged to single bytes in UTF-8. As long as your strings only use the ASCII character set, you can treat Go strings as a read-only slice of bytes and everything will be fine. But when non-ASCII characters are in play, we must take into account the fact that they are represented as multiple bytes in UTF-8. 
 
 So:
 
