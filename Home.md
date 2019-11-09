@@ -1,6 +1,6 @@
 # Programming for Lovers and Golang Notes
 
-*WARNING!* _Spoiler Alert!_ My repository and the student's repositories linked below will contain solutions to course problems. You will get _much_ more value from the exercises if you struggle with them and try to solve them yourself first!
+**WARNING!** _Spoiler Alert!_ My repository and the student's repositories linked below will contain solutions to course problems. You will get _much_ more value from the exercises if you struggle with them and try to solve them yourself first!
 
 This repository and wiki contain my personal code and notes related to [Phillip Compeau's](http://compeau.cbd.cmu.edu/) online course [Programming for Lovers](http://compeau.cbd.cmu.edu/programming-for-lovers/). Here's what Phillip says about the course:
 > The central theme of Programming for Lovers is that I teach programming as rigorously as I would in an offline course at
