@@ -76,11 +76,11 @@ So:
 - The reverseB function simply reverses all the bytes in the slice, so it messes up the UTF-8 multibyte characters.
 - The failure mode of reverseP is a little more complicated. That's because when `range` is used with a string it ranges over the UTF-8 characters, not the bytes. This is the only case where go treats a string as UTF-8 and not a slice of bytes. So `range` over "Hello, 世界" will set `i` to 0,1,2,3,4,5,6,7,10 in succession.`i` will never take on the values of 8,9,11,12 even though these are valid indices when extracting bytes from the string.
 
-## More on Working with `rune`, Unicode code points, UTF-8, and ASCII bytes
+## Working with `rune`, Unicode code points, UTF-8, and ASCII bytes
 
 Here's what you need to know to understand how things work:
 
-- __character set__: a list of characters, along with some unique way to identify them.
+- __character set__: a set of characters, along with some unique way to identify them.
 - __character encoding__: a way of encoding a string of characters in a specific array of bits. There are many, many character encodings, and a specific character set may have many associated character encodings.
 - __ASCII__: a character set and character encoding, where characters are represented using 7-bits of an 8-bit byte
 - __Unicode__: a huge, international standard character set. Each character in the character set is denoted by a "code point", is written as U+nnnnnnnn, where nnnnnnnn is a hexadecimal number.
