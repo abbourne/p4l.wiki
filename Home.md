@@ -50,5 +50,8 @@ Phillip is also creating articles of many of the lectures on Medium:
 * [Essential Go](https://www.programming-books.io/essential/go/)
 * [youtbasic.org](https://yourbasic.org/) - Great site with practical information on algorithms, and Go. Lot’s of how-tos and cheatsheets!
 
+## On This Wiki
+
+[Golang String Gotchas](https://github.com/abbourne/p4l/wiki/Golang-String-Gotchas) discusses how Golang strings are UTF-8 encoded, and how tho can lead to unexpected results. It includes an introduction to UTF-8, Unicode, Go's `string` and `rune` types, and how to work with them.
 
 
