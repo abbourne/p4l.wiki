@@ -151,7 +151,7 @@ Now let's look at the output in detail:
 - The function `utf8.RuneCountInString(s3)` gives an accurate count of the number of characters, which is 6
 - The `for ... range` loop on a string treats strings as UTF-8, not a []byte slice. So:
    - The first variable is an `int` which ranges over the starting position of each character in the string. In this case that's 0,1,2,3,7,10
-   - The second is a `rune` returns the actual character extracted from the UTF-8 encoded string. 
+   - The second is a `rune` which returns the actual character extracted from the UTF-8 encoded string. 
 
 Since the example prints both the byte found at the first position of each character found, as well as the rune character, it's easy to see how simply treating a Go string as a sequence of bytes can cause problems. Note how:
 
