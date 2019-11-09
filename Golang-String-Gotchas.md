@@ -93,7 +93,7 @@ To make things fairly easy on the programmer, Go does a number of things:
 
 Typecasting between `string`, `rune` and `[]rune` and will perform the UTF-8 encoding/decoding:
 ```go
-   s4 := (string('⌘') + string('A') + string('𐅻')) // encodes rune characters into UTF-8 strings
+   s4 := string('⌘') + string('A') + string('𐅻') // encodes rune characters into UTF-8 strings
    fmt.Println(s4)
    s4runes := []rune(s4)     // decodes UTF-8 string into a slice of runes
    s4UTF8 := string(s4runes) // encodes a slice of runes back into a UTF-8 string
