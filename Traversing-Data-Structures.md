@@ -64,6 +64,14 @@ Let's get started with an example:
 	fmt.Printf("Find Minimum and Maximum of slice %v \n", js)
 	fmt.Println("The maximum is: ", billsutil.ReduceInt(js, max))
 	fmt.Println("The minimum is: ", billsutil.ReduceInt(js, min))
+
+	fmt.Println("The minimum is: ", billsutil.ReduceInt(js, func(i, j int) int {
+		if i < j {
+			return i
+		}
+		return j
+	}))
+
    }
 ```
 
@@ -71,5 +79,6 @@ The output is:
 ```
 Find Minimum and Maximum of slice [42 53 9 99 24 38 0 -10 2] 
 The maximum is:  99
+The minimum is:  -10
 The minimum is:  -10
 ```
