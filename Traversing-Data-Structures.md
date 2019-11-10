@@ -28,51 +28,50 @@ Notwithstanding the caveats above, I find writing a short higher-order function 
 
 Let's get started with an example:
 ```go
-   // ReduceInt returns the result of a pairwise application of the function through the slice
-   // The input slice must be at least length 2
-   func ReduceInt(vs []int, f func(int, int) int) int {
-	if len(vs) < 1 {
-	    panic("Slice must be at least 1 element long")
-	}
-	if len(vs) == 1 {
-	    return vs[0] // This may be wrong! It';s up to the caller to decide!
-	}
-	accum := vs[0]
-	for i := 1; i < len(vs); i++ {
-	    accum = f(accum, vs[i])
-	}
-	return accum
-   }
+// ReduceInt returns the result of a pairwise application of the function through the slice
+// The input slice must be at least length 2
+func ReduceInt(vs []int, f func(int, int) int) int {
+    if len(vs) < 1 {
+    panic("Slice must be at least 1 element long")
+    }
+    if len(vs) == 1 {
+        return vs[0] // This may be wrong! It's up to the caller to decide!
+    }
+    accum := vs[0]
+    for i := 1; i < len(vs); i++ {
+        accum = f(accum, vs[i])
+    }
+    return accum
+}
 
-   func max(i, j int) int {
-	if i > j {
-	    return i
-	}
-	return j
-   }
+func max(i, j int) int {
+    if i > j {
+        return i
+    }
+    return j
+}
 
-   func min(i, j int) int {
-	if i < j {
-	    return i
-	}
-	return j
-   }
+func min(i, j int) int {
+    if i < j {
+        return i
+    }
+    return j
+}
 
 
-   func main() {
-	js := []int{42, 53, 9, 99, 24, 38, 0, -10, 2}
-	fmt.Printf("Find Minimum and Maximum of slice %v \n", js)
-	fmt.Println("The maximum is: ", billsutil.ReduceInt(js, max))
-	fmt.Println("The minimum is: ", billsutil.ReduceInt(js, min))
+func main() {
+    js := []int{42, 53, 9, 99, 24, 38, 0, -10, 2}
+    fmt.Printf("Find Minimum and Maximum of slice %v \n", js)
+    fmt.Println("The maximum is: ", billsutil.ReduceInt(js, max))
+    fmt.Println("The minimum is: ", billsutil.ReduceInt(js, min))
 
-	fmt.Println("The minimum is: ", billsutil.ReduceInt(js, func(i, j int) int {
-		if i < j {
-			return i
-		}
-		return j
-	}))
-
-   }
+    fmt.Println("The minimum is: ", billsutil.ReduceInt(js, func(i, j int) int {
+        if i < j {
+            return i
+        }
+        return j
+    }))
+}
 ```
 
 The output is:
