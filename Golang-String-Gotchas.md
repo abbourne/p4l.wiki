@@ -86,7 +86,8 @@ Here's what you need to know to understand how things work:
 - __Unicode__: a huge, international standard character set. Each character in the character set is denoted by a "code point". A code point is formally an abstract identifier, without a defined encoding. Code points are written as `U+nnnnnnnn`, where nnnnnnnn is a variable-length hexadecimal number.
 - __UTF-8__: a character encoding for Unicode, which is backwards compatible with ASCII, and which uses a variable-length encoding of 1 to 6 bytes to encode each character. (Other Unicode encodings include UTF-16, UTF-32, and UCS-2. But UTF-8 is by far the most common).
 - __rune__: Go calls a single character a `rune`. The type `rune` is just an alias for `int32`. In Go, character literals are placed in single quotes like `'A'` or `'⌘'`. No matter what the character, a single character is represented and an `int32` in Go. The value of a rune character is the same as it's Unicode code point.
-- __string__: a Go `string` is always encoded as UTF-8. So Go strings do *not* contain runes! Each character in a Go string will vary in length from 1 to 6 bytes. 
+- __string__: a Go `string` is always encoded as UTF-8. Each character in a Go string will vary in length from 1 to 6 bytes. 
+- Go strings do *not* contain runes! A transformation is required to go/from a single rune to its equivalent variable-length UTF-8 encoding. 
 - Go `strings` are represented internally as a slice of bytes `[]byte`. `byte` is just a type alias for `uint8`.
 
 To make things fairly easy on the programmer, Go does a number of things:
