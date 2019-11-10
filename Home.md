@@ -1,4 +1,4 @@
-# Programming for Lovers and Golang Notes
+#### Programming for Lovers and Golang Notes
 
 **WARNING!** _Spoiler Alert!_ My repository and the student's repositories linked below will contain solutions to course problems. You will get _much_ more value from the exercises if you struggle with them and try to solve them yourself first!
 
