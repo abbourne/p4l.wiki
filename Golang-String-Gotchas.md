@@ -1,5 +1,4 @@
-# Golang String Gotchas
-
+Go's strings are UTF-8 encoded. This is a great feature but does require you to understand the implications.
 _Note:_ You can find the code file with all the examples from this article at [stringgotchas](https://github.com/abbourne/p4l/tree/master/stringgotchas)
 
 ## Go's `string` - More Than Meets the Eye 
