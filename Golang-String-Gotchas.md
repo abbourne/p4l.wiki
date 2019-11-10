@@ -175,7 +175,7 @@ Here's a very simple way to reverse any UTF-8 string:
 If you really want to know the most efficient, Go idiomatic way to safely reverse a string, look at the implementation of [stringutil.Reverse()](https://godoc.org/github.com/golang/example/stringutil). Here's a version I edited for clarity:
 ```go
    // This version works for runes and is very efficient.
-   // We create the input string into an array of runes (which is mutable) and do the reverse in place
+   // We convert the input string into an array of runes (which is mutable) and do the string reverse in place
    // We index from the front and the back, replace the 2 characters, then move 1 step toward the
    // middle of the array from both ends and repeat.
    // This is the implementation of the stringutil.Reverse example at https://github.com/golang/example
