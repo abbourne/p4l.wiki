@@ -48,7 +48,7 @@ I have a subscription to [O'Reilly Learning](https://learning.oreilly.com/home/)
 * [Go by Example](https://gobyexample.com)
 * [Effective Go](https://golang.org/doc/effective_go.html)
 * [Essential Go](https://www.programming-books.io/essential/go/)
-* [youtbasic.org](https://yourbasic.org/) - Great site with practical information on algorithms, and Go. Lot’s of how-tos and cheatsheets!
+* [yourbasic.org](https://yourbasic.org/) - Great site with practical information on algorithms, and Go. Lot’s of how-tos and cheatsheets!
 
 ## On This Wiki
 
