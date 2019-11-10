@@ -107,7 +107,7 @@ prints:
 [8984 65 65915]
 ⌘A𐅻
 ```
-The `for ... range` loop on a string treats strings as UTF-8 encodedm *not* a []byte slice. A range over a string will return two values: 
+The `for ... range` loop on a string treats strings as UTF-8 encoded, *not* a []byte slice. A range over a string will return two values: 
    - The first is an `int` which ranges over the starting position of each character in the string.
    - The second returns the actual rune character extracted from the UTF-8 encoded string.
 
