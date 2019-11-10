@@ -1,8 +1,8 @@
 **UNDER_CONSTRUCTION!**
 
-I've been using a functional approach to traverse data structures, especially collections like arrays, lists, maps/dictionaries and strings, since I cut my teeth on Lisp-like languages, and SmallTalk in the 1980s. I invariably get burnt with "fencepost problem" bugs when trying to iterate or structures with for or while loops. Start with 0 or 1? end at n, or n-1, or n-j-1 is the size start-end or start-end-1 or...???
+I've been using a functional approach to traverse data structures, especially collections like arrays, lists, maps/dictionaries, and strings since I cut my teeth on Lisp-like languages and SmallTalk in the 1980s. I invariably get burnt with "fencepost problem" bugs when trying to iterate or structures with for or while loops. Start with 0 or 1? end at n, or n-1, or n-j-1 is the size start-end or start-end-1 or...???
 
-For idiomatic go, all we have is the for ... range loop. Better than nothing, but not great. 
+For idiomatic go, all we have is the `for ... range` loop. Better than nothing, but not great. 
 
 The code associated with this wiki page is found at [billsutil](https://github.com/abbourne/p4l/tree/master/billsutil)
 
