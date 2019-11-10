@@ -28,8 +28,8 @@ Notwithstanding the caveats above, I find writing a short higher-order function 
 
 Let's get started with an example:
 ```go
-// ReduceInt returns the result of a pairwise application of the function through the slice
-// The input slice must be at least length 2
+   // ReduceInt returns the result of a pairwise application of the function through the slice
+   // The input slice must be at least length 2
    func ReduceInt(vs []int, f func(int, int) int) int {
 	if len(vs) < 1 {
 	    panic("Slice must be at least 1 element long")
